@@ -4,8 +4,10 @@ import 'package:xangdau_app/models/user.dart';
 import 'package:xangdau_app/widget/custom_button.dart';
 import '../../services/auth_service.dart';
 import '../../services/order_service.dart';
+import 'package:xangdau_app/services/config/app_localizations.dart';
 import 'package:xangdau_app/services/config/constants.dart';
 import 'package:xangdau_app/services/config/themes.dart';
+import 'package:xangdau_app/widget/language_selector.dart';
 
 import 'order_history.dart';
 
@@ -54,6 +56,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (!_formKey.currentState!.validate()) {
       return;
     }
+
+    final l10n = AppLocalizations.of(context);
 
     setState(() {
       _isLoading = true;
