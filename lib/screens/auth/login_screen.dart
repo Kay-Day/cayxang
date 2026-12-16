@@ -92,6 +92,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: const LanguageSelector(),
+                  ),
                   _buildHeader(),
                   const SizedBox(height: 40),
                   _buildEmailField(),
@@ -130,9 +134,9 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
         const SizedBox(height: 8),
-        const Text(
-          'Đăng nhập để tiếp tục',
-          style: TextStyle(
+        Text(
+          AppLocalizations.of(context).t('loginTagline'),
+          style: const TextStyle(
             fontSize: 16,
             color: AppColors.lightText,
           ),
