@@ -225,16 +225,18 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildRegisterButton() {
+    final l10n = AppLocalizations.of(context);
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Text(
-          'Chưa có tài khoản? ',
-          style: TextStyle(color: AppColors.lightText),
+        Text(
+          l10n.t('noAccount'),
+          style: const TextStyle(color: AppColors.lightText),
         ),
         TextButton(
           onPressed: _navigateToRegister,
-          child: const Text('Đăng ký ngay'),
+          child: Text(l10n.t('registerNow')),
         ),
       ],
     );
