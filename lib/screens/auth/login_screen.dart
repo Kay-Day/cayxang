@@ -37,6 +37,8 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
+    final l10n = AppLocalizations.of(context);
+
     setState(() {
       _isLoading = true;
       _errorMessage = null;
@@ -57,12 +59,12 @@ class _LoginScreenState extends State<LoginScreen> {
       } else {
         // Đăng nhập thất bại
         setState(() {
-          _errorMessage = 'Email hoặc mật khẩu không chính xác';
+          _errorMessage = l10n.t('loginFailed');
         });
       }
     } catch (e) {
       setState(() {
-        _errorMessage = AppConstants.generalError;
+        _errorMessage = l10n.t('generalError');
       });
     } finally {
       setState(() {
