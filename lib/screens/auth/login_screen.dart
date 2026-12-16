@@ -146,20 +146,22 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildEmailField() {
+    final l10n = AppLocalizations.of(context);
+
     return TextFormField(
       controller: _emailController,
-      decoration: const InputDecoration(
-        labelText: 'Email',
-        hintText: 'Nhập địa chỉ email',
-        prefixIcon: Icon(Icons.email_outlined),
+      decoration: InputDecoration(
+        labelText: l10n.t('emailLabel'),
+        hintText: l10n.t('emailHint'),
+        prefixIcon: const Icon(Icons.email_outlined),
       ),
       keyboardType: TextInputType.emailAddress,
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return 'Vui lòng nhập email';
+          return l10n.t('emailRequired');
         }
         if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-          return 'Email không hợp lệ';
+          return l10n.t('emailInvalid');
         }
         return null;
       },
@@ -167,11 +169,13 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildPasswordField() {
+    final l10n = AppLocalizations.of(context);
+
     return TextFormField(
       controller: _passwordController,
       decoration: InputDecoration(
-        labelText: 'Mật khẩu',
-        hintText: 'Nhập mật khẩu',
+        labelText: l10n.t('passwordLabel'),
+        hintText: l10n.t('passwordHint'),
         prefixIcon: const Icon(Icons.lock_outline),
         suffixIcon: IconButton(
           icon: Icon(
