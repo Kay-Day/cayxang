@@ -242,6 +242,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildProfileForm() {
+    final l10n = AppLocalizations.of(context);
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -251,9 +253,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Thông tin cá nhân',
-                  style: TextStyle(
+                Text(
+                  l10n.t('personalInfo'),
+                  style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
@@ -261,7 +263,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 TextButton.icon(
                   onPressed: _isLoading ? null : _toggleEditing,
                   icon: Icon(_isEditing ? Icons.cancel : Icons.edit),
-                  label: Text(_isEditing ? 'Hủy' : 'Sửa'),
+                  label: Text(l10n.t(_isEditing ? 'cancel' : 'edit')),
                 ),
               ],
             ),
@@ -272,15 +274,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   TextFormField(
                     controller: _fullNameController,
-                    decoration: const InputDecoration(
-                      labelText: 'Họ và tên',
-                      prefixIcon: Icon(Icons.person_outline),
+                    decoration: InputDecoration(
+                      labelText: l10n.t('fullNameLabel'),
+                      prefixIcon: const Icon(Icons.person_outline),
                     ),
                     enabled: _isEditing,
                     textCapitalization: TextCapitalization.words,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Vui lòng nhập họ và tên';
+                        return l10n.t('fullNameRequired');
                       }
                       return null;
                     },
@@ -288,18 +290,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _phoneController,
-                    decoration: const InputDecoration(
-                      labelText: 'Số điện thoại',
-                      prefixIcon: Icon(Icons.phone_outlined),
+                    decoration: InputDecoration(
+                      labelText: l10n.t('phoneLabel'),
+                      prefixIcon: const Icon(Icons.phone_outlined),
                     ),
                     enabled: _isEditing,
                     keyboardType: TextInputType.phone,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Vui lòng nhập số điện thoại';
+                        return l10n.t('phoneRequired');
                       }
                       if (!RegExp(r'^[0-9]{10,11}$').hasMatch(value)) {
-                        return 'Số điện thoại không hợp lệ';
+                        return l10n.t('phoneInvalid');
                       }
                       return null;
                     },
@@ -307,14 +309,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _addressController,
-                    decoration: const InputDecoration(
-                      labelText: 'Địa chỉ',
-                      prefixIcon: Icon(Icons.location_on_outlined),
+                    decoration: InputDecoration(
+                      labelText: l10n.t('addressLabel'),
+                      prefixIcon: const Icon(Icons.location_on_outlined),
                     ),
                     enabled: _isEditing,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Vui lòng nhập địa chỉ';
+                        return l10n.t('addressRequired');
                       }
                       return null;
                     },
@@ -322,7 +324,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   if (_isEditing) ...[
                     const SizedBox(height: 24),
                     CustomButton(
-                      text: 'Lưu thông tin',
+                      text: l10n.t('saveInfo'),
                       onPressed: _updateProfile,
                       isLoading: _isLoading,
                       isFullWidth: true,
