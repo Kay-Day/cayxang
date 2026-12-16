@@ -5,7 +5,6 @@ import 'package:xangdau_app/widget/custom_button.dart';
 import '../../services/auth_service.dart';
 import '../../services/order_service.dart';
 import 'package:xangdau_app/services/config/app_localizations.dart';
-import 'package:xangdau_app/services/config/constants.dart';
 import 'package:xangdau_app/services/config/themes.dart';
 import 'package:xangdau_app/widget/language_selector.dart';
 
