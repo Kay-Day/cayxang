@@ -138,8 +138,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final user = authService.currentUser;
 
     if (user == null) {
-      return const Center(
-        child: Text('Không có thông tin người dùng'),
+      return Center(
+        child: Text(AppLocalizations.of(context).t('noUserInfo')),
       );
     }
 
@@ -148,6 +148,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Align(
+            alignment: Alignment.centerRight,
+            child: const LanguageSelector(),
+          ),
           _buildUserHeader(user),
           const SizedBox(height: 24),
           _buildProfileForm(),
@@ -219,7 +223,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       const SizedBox(width: 4),
                       Text(
-                        '${user.points} điểm',
+                        '${user.points} ${AppLocalizations.of(context).t('pointsSuffix')}',
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
