@@ -78,20 +78,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _isEditing = false;
           });
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Cập nhật thông tin thành công'),
+            SnackBar(
+              content: Text(l10n.t('profileSuccess')),
               backgroundColor: AppColors.success,
             ),
           );
         } else {
           setState(() {
-            _errorMessage = 'Không thể cập nhật thông tin. Vui lòng thử lại sau.';
+            _errorMessage = l10n.t('profileUpdateFailed');
           });
         }
       }
     } catch (e) {
       setState(() {
-        _errorMessage = AppConstants.generalError;
+        _errorMessage = l10n.t('generalError');
       });
     } finally {
       setState(() {
@@ -113,8 +113,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
       }
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Không thể tải lịch sử đơn hàng. Vui lòng thử lại sau.'),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).t('orderHistoryLoadFailed'),
+          ),
           backgroundColor: AppColors.error,
         ),
       );
