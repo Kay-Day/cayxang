@@ -191,10 +191,10 @@ class _LoginScreenState extends State<LoginScreen> {
       obscureText: _obscurePassword,
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return 'Vui lòng nhập mật khẩu';
+          return l10n.t('passwordRequired');
         }
         if (value.length < 6) {
-          return 'Mật khẩu phải có ít nhất 6 ký tự';
+          return l10n.t('passwordTooShort');
         }
         return null;
       },
