@@ -89,6 +89,7 @@ class AppConstants {
   // Shared Preferences Keys
   static const String userIdKey = 'userId';
   static const String userRoleKey = 'userRole';
+  static const String languageKey = 'language';
   
   // API Error Messages
   static const String connectionError = 'Lỗi kết nối đến máy chủ. Vui lòng thử lại sau.';
