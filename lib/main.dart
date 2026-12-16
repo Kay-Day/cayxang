@@ -36,19 +36,23 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Xăng Dầu App',
-      theme: AppTheme.lightTheme,
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      supportedLocales: const [
-        Locale('vi', 'VN'),
-      ],
-      debugShowCheckedModeBanner: false,
-      home: LoginScreen(),
+    return Consumer<LocaleService>(
+      builder: (context, localeService, _) {
+        return MaterialApp(
+          title: 'Xăng Dầu App',
+          theme: AppTheme.lightTheme,
+          locale: localeService.locale,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          debugShowCheckedModeBanner: false,
+          home: LoginScreen(),
+        );
+      },
     );
   }
 }
