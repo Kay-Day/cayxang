@@ -342,7 +342,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildOrderHistoryButton() {
     return CustomButton(
-      text: 'Lịch sử đơn hàng',
+      text: AppLocalizations.of(context).t('orderHistory'),
       onPressed: _navigateToOrderHistory,
       isFullWidth: true,
       icon: Icons.history,
