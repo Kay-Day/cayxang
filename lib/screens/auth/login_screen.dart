@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:xangdau_app/widget/custom_button.dart';
 import '../../services/auth_service.dart';
+import 'package:xangdau_app/services/config/app_localizations.dart';
 import 'package:xangdau_app/services/config/constants.dart';
 import 'package:xangdau_app/services/config/themes.dart';
+import 'package:xangdau_app/widget/language_selector.dart';
 
 import 'register_screen.dart';
 import '../home/home_screen.dart';
