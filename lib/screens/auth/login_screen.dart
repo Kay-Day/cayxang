@@ -216,7 +216,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Widget _buildLoginButton() {
     return CustomButton(
-      text: 'Đăng nhập',
+      text: AppLocalizations.of(context).t('loginButton'),
       onPressed: _login,
       isLoading: _isLoading,
       isFullWidth: true,
