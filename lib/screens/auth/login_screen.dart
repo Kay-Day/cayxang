@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:xangdau_app/widget/custom_button.dart';
 import '../../services/auth_service.dart';
+import 'package:xangdau_app/services/config/app_localizations.dart';
 import 'package:xangdau_app/services/config/constants.dart';
 import 'package:xangdau_app/services/config/themes.dart';
+import 'package:xangdau_app/widget/language_selector.dart';
 
 import 'register_screen.dart';
 import '../home/home_screen.dart';
@@ -35,6 +37,8 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
+    final l10n = AppLocalizations.of(context);
+
     setState(() {
       _isLoading = true;
       _errorMessage = null;
@@ -55,12 +59,12 @@ class _LoginScreenState extends State<LoginScreen> {
       } else {
         // Đăng nhập thất bại
         setState(() {
-          _errorMessage = 'Email hoặc mật khẩu không chính xác';
+          _errorMessage = l10n.t('loginFailed');
         });
       }
     } catch (e) {
       setState(() {
-        _errorMessage = AppConstants.generalError;
+        _errorMessage = l10n.t('generalError');
       });
     } finally {
       setState(() {
@@ -88,6 +92,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: const LanguageSelector(),
+                  ),
                   _buildHeader(),
                   const SizedBox(height: 40),
                   _buildEmailField(),
@@ -126,9 +134,9 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
         const SizedBox(height: 8),
-        const Text(
-          'Đăng nhập để tiếp tục',
-          style: TextStyle(
+        Text(
+          AppLocalizations.of(context).t('loginTagline'),
+          style: const TextStyle(
             fontSize: 16,
             color: AppColors.lightText,
           ),
@@ -138,20 +146,22 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildEmailField() {
+    final l10n = AppLocalizations.of(context);
+
     return TextFormField(
       controller: _emailController,
-      decoration: const InputDecoration(
-        labelText: 'Email',
-        hintText: 'Nhập địa chỉ email',
-        prefixIcon: Icon(Icons.email_outlined),
+      decoration: InputDecoration(
+        labelText: l10n.t('emailLabel'),
+        hintText: l10n.t('emailHint'),
+        prefixIcon: const Icon(Icons.email_outlined),
       ),
       keyboardType: TextInputType.emailAddress,
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return 'Vui lòng nhập email';
+          return l10n.t('emailRequired');
         }
         if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-          return 'Email không hợp lệ';
+          return l10n.t('emailInvalid');
         }
         return null;
       },
@@ -159,11 +169,13 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildPasswordField() {
+    final l10n = AppLocalizations.of(context);
+
     return TextFormField(
       controller: _passwordController,
       decoration: InputDecoration(
-        labelText: 'Mật khẩu',
-        hintText: 'Nhập mật khẩu',
+        labelText: l10n.t('passwordLabel'),
+        hintText: l10n.t('passwordHint'),
         prefixIcon: const Icon(Icons.lock_outline),
         suffixIcon: IconButton(
           icon: Icon(
@@ -179,10 +191,10 @@ class _LoginScreenState extends State<LoginScreen> {
       obscureText: _obscurePassword,
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return 'Vui lòng nhập mật khẩu';
+          return l10n.t('passwordRequired');
         }
         if (value.length < 6) {
-          return 'Mật khẩu phải có ít nhất 6 ký tự';
+          return l10n.t('passwordTooShort');
         }
         return null;
       },
@@ -204,7 +216,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Widget _buildLoginButton() {
     return CustomButton(
-      text: 'Đăng nhập',
+      text: AppLocalizations.of(context).t('loginButton'),
       onPressed: _login,
       isLoading: _isLoading,
       isFullWidth: true,
@@ -213,16 +225,18 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildRegisterButton() {
+    final l10n = AppLocalizations.of(context);
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Text(
-          'Chưa có tài khoản? ',
-          style: TextStyle(color: AppColors.lightText),
+        Text(
+          l10n.t('noAccount'),
+          style: const TextStyle(color: AppColors.lightText),
         ),
         TextButton(
           onPressed: _navigateToRegister,
-          child: const Text('Đăng ký ngay'),
+          child: Text(l10n.t('registerNow')),
         ),
       ],
     );

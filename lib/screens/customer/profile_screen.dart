@@ -4,8 +4,9 @@ import 'package:xangdau_app/models/user.dart';
 import 'package:xangdau_app/widget/custom_button.dart';
 import '../../services/auth_service.dart';
 import '../../services/order_service.dart';
-import 'package:xangdau_app/services/config/constants.dart';
+import 'package:xangdau_app/services/config/app_localizations.dart';
 import 'package:xangdau_app/services/config/themes.dart';
+import 'package:xangdau_app/widget/language_selector.dart';
 
 import 'order_history.dart';
 
@@ -55,6 +56,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       return;
     }
 
+    final l10n = AppLocalizations.of(context);
+
     setState(() {
       _isLoading = true;
       _errorMessage = null;
@@ -74,20 +77,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _isEditing = false;
           });
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Cập nhật thông tin thành công'),
+            SnackBar(
+              content: Text(l10n.t('profileSuccess')),
               backgroundColor: AppColors.success,
             ),
           );
         } else {
           setState(() {
-            _errorMessage = 'Không thể cập nhật thông tin. Vui lòng thử lại sau.';
+            _errorMessage = l10n.t('profileUpdateFailed');
           });
         }
       }
     } catch (e) {
       setState(() {
-        _errorMessage = AppConstants.generalError;
+        _errorMessage = l10n.t('generalError');
       });
     } finally {
       setState(() {
@@ -109,8 +112,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
       }
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Không thể tải lịch sử đơn hàng. Vui lòng thử lại sau.'),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).t('orderHistoryLoadFailed'),
+          ),
           backgroundColor: AppColors.error,
         ),
       );
@@ -132,8 +137,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final user = authService.currentUser;
 
     if (user == null) {
-      return const Center(
-        child: Text('Không có thông tin người dùng'),
+      return Center(
+        child: Text(AppLocalizations.of(context).t('noUserInfo')),
       );
     }
 
@@ -142,6 +147,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Align(
+            alignment: Alignment.centerRight,
+            child: const LanguageSelector(),
+          ),
           _buildUserHeader(user),
           const SizedBox(height: 24),
           _buildProfileForm(),
@@ -213,7 +222,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       const SizedBox(width: 4),
                       Text(
-                        '${user.points} điểm',
+                        '${user.points} ${AppLocalizations.of(context).t('pointsSuffix')}',
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
@@ -232,6 +241,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildProfileForm() {
+    final l10n = AppLocalizations.of(context);
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -241,9 +252,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Thông tin cá nhân',
-                  style: TextStyle(
+                Text(
+                  l10n.t('personalInfo'),
+                  style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
@@ -251,7 +262,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 TextButton.icon(
                   onPressed: _isLoading ? null : _toggleEditing,
                   icon: Icon(_isEditing ? Icons.cancel : Icons.edit),
-                  label: Text(_isEditing ? 'Hủy' : 'Sửa'),
+                  label: Text(l10n.t(_isEditing ? 'cancel' : 'edit')),
                 ),
               ],
             ),
@@ -262,15 +273,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   TextFormField(
                     controller: _fullNameController,
-                    decoration: const InputDecoration(
-                      labelText: 'Họ và tên',
-                      prefixIcon: Icon(Icons.person_outline),
+                    decoration: InputDecoration(
+                      labelText: l10n.t('fullNameLabel'),
+                      prefixIcon: const Icon(Icons.person_outline),
                     ),
                     enabled: _isEditing,
                     textCapitalization: TextCapitalization.words,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Vui lòng nhập họ và tên';
+                        return l10n.t('fullNameRequired');
                       }
                       return null;
                     },
@@ -278,18 +289,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _phoneController,
-                    decoration: const InputDecoration(
-                      labelText: 'Số điện thoại',
-                      prefixIcon: Icon(Icons.phone_outlined),
+                    decoration: InputDecoration(
+                      labelText: l10n.t('phoneLabel'),
+                      prefixIcon: const Icon(Icons.phone_outlined),
                     ),
                     enabled: _isEditing,
                     keyboardType: TextInputType.phone,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Vui lòng nhập số điện thoại';
+                        return l10n.t('phoneRequired');
                       }
                       if (!RegExp(r'^[0-9]{10,11}$').hasMatch(value)) {
-                        return 'Số điện thoại không hợp lệ';
+                        return l10n.t('phoneInvalid');
                       }
                       return null;
                     },
@@ -297,14 +308,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _addressController,
-                    decoration: const InputDecoration(
-                      labelText: 'Địa chỉ',
-                      prefixIcon: Icon(Icons.location_on_outlined),
+                    decoration: InputDecoration(
+                      labelText: l10n.t('addressLabel'),
+                      prefixIcon: const Icon(Icons.location_on_outlined),
                     ),
                     enabled: _isEditing,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Vui lòng nhập địa chỉ';
+                        return l10n.t('addressRequired');
                       }
                       return null;
                     },
@@ -312,7 +323,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   if (_isEditing) ...[
                     const SizedBox(height: 24),
                     CustomButton(
-                      text: 'Lưu thông tin',
+                      text: l10n.t('saveInfo'),
                       onPressed: _updateProfile,
                       isLoading: _isLoading,
                       isFullWidth: true,
@@ -330,7 +341,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildOrderHistoryButton() {
     return CustomButton(
-      text: 'Lịch sử đơn hàng',
+      text: AppLocalizations.of(context).t('orderHistory'),
       onPressed: _navigateToOrderHistory,
       isFullWidth: true,
       icon: Icons.history,
